@@ -271,6 +271,10 @@ app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=os.envi
                    allow_origin_regex=".*", allow_methods=["*"], allow_headers=["*"])
 
 
+@app.get("/")
+def init():
+    return {"status":"ok"}
+
 @app.on_event("startup")
 async def startup():
     await db.users.create_index("email", unique=True)
